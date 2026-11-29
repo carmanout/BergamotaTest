@@ -3,6 +3,10 @@
    Lógica del test: carga las preguntas desde data/preguntas.json,
    baraja el orden de las opciones y calcula cuántos Pokémon
    puede elegir el jugador según los aciertos.
+
+   El resultado se guarda en una cookie tras cada respuesta:
+   si la página se recarga (aunque el test quede a medias),
+   se muestra directamente el veredicto con lo acumulado.
    ============================================================ */
 'use strict';
 
@@ -18,8 +22,11 @@ const PAUSA_MS = 1300;       // pausa tras responder: da tiempo a leer el sello 
 const UMBRAL_CINCO = 10;     // 10–20 aciertos → 5 Pokémon
 const UMBRAL_SEIS = 21;      // 21+ aciertos   → 6 Pokémon
 
+const COOKIE_NOMBRE = 'bergamota_resultado';
+const COOKIE_DIAS = 30;      // duración del veredicto guardado
+
 /* Frases del sello que se estampa al responder */
-const FRASES_ACIERTO = ['¡Exacto!', '¡Bien!', '¡Perfecto!', '¡Eso es!'];
+const FRASES_ACIERTO = ['¡Exacto!', '¡Bien!', '¡Certero!', '¡Eso es!'];
 const FRASES_FALLO = ['Fallo', '¡No!', 'Error', '¡Ni de broma!'];
 
 const VEREDICTOS = {
@@ -31,7 +38,7 @@ const VEREDICTOS = {
 let preguntas = [];
 let indice = 0;
 let aciertos = 0;
-let aciertosPorSet = {};
+let aciertosPorSet = { facil: 0, normal: 0, dificil: 0 };
 let ultimoResultado = '';
 
 const $ = (sel) => document.querySelector(sel);
@@ -41,7 +48,7 @@ const el = {
   test: $('#pantalla-test'),
   resultado: $('#pantalla-resultado'),
   btnEmpezar: $('#btn-empezar'),
-  btnReintentar: $('#btn-reintentar'),
+  btnCaptura: $('#btn-captura'),
   errorCarga: $('#error-carga'),
   numero: $('#pregunta-numero'),
   numeroGrande: $('#pregunta-numero-grande'),
@@ -88,6 +95,26 @@ function limpiarFeedback() {
   el.feedback.className = 'feedback';
   el.zona.classList.remove('sacudida');
   el.marcador.classList.remove('pulso');
+}
+
+/* ---------- Cookie del resultado ---------- */
+
+function guardarResultado() {
+  const datos = encodeURIComponent(JSON.stringify({ a: aciertos, s: aciertosPorSet }));
+  const expira = new Date(Date.now() + COOKIE_DIAS * 864e5).toUTCString();
+  document.cookie = `${COOKIE_NOMBRE}=${datos};expires=${expira};path=/;SameSite=Lax`;
+}
+
+function leerResultado() {
+  const coincidencia = document.cookie.match(new RegExp(`(?:^|; )${COOKIE_NOMBRE}=([^;]*)`));
+  if (!coincidencia) return null;
+  try {
+    const datos = JSON.parse(decodeURIComponent(coincidencia[1]));
+    if (typeof datos.a !== 'number' || typeof datos.s !== 'object' || datos.s === null) return null;
+    return datos;
+  } catch {
+    return null;
+  }
 }
 
 /* ---------- Carga de preguntas ---------- */
@@ -175,6 +202,9 @@ function elegir(boton, esCorrecta, botones) {
   el.marcador.textContent = dosDigitos(aciertos);
   el.barra.style.width = `${((indice + 1) / preguntas.length) * 100}%`;
 
+  /* Cada respuesta queda guardada: cerrar la página equivale a entregar el test */
+  guardarResultado();
+
   setTimeout(siguiente, PAUSA_MS);
 }
 
@@ -207,26 +237,33 @@ function pokemonPermitidos() {
 }
 
 function terminar() {
+  guardarResultado();
+  mostrarResultado();
+}
+
+function mostrarResultado() {
   limpiarFeedback();
 
   const pokemon = pokemonPermitidos();
   const veredicto = VEREDICTOS[pokemon];
 
   el.resAciertos.textContent = aciertos;
+  el.resTotal.textContent = preguntas.length || 30;
   el.resSello.textContent = veredicto.sello;
   el.resVeredicto.textContent = veredicto.texto;
   el.resPokemon.textContent = pokemon;
 
-  /* Desglose por set, con los totales reales del JSON */
+  /* Desglose por set; si el JSON no cargó, se asume el formato original de 10 */
   el.desglose.innerHTML = '';
   Object.entries(SETS).forEach(([clave, set]) => {
-    const totalSet = preguntas.filter((p) => p.dificultad === clave).length;
-    if (totalSet === 0) return;
+    const totalSet = preguntas.length
+      ? preguntas.filter((p) => p.dificultad === clave).length
+      : 10;
     const li = document.createElement('li');
     const nombre = document.createElement('span');
     nombre.textContent = `Set ${set.numero} — ${set.nombre}`;
     const cuenta = document.createElement('span');
-    cuenta.textContent = `${aciertosPorSet[clave]} / ${totalSet}`;
+    cuenta.textContent = `${aciertosPorSet[clave] || 0} / ${totalSet}`;
     li.append(nombre, cuenta);
     el.desglose.appendChild(li);
   });
@@ -234,18 +271,61 @@ function terminar() {
   mostrar(el.resultado);
 }
 
-/* ---------- Arranque y reinicio ---------- */
+/* ---------- Captura descargable del veredicto ---------- */
+
+async function descargarCaptura() {
+  if (typeof html2canvas === 'undefined') {
+    el.btnCaptura.textContent = 'No se pudo cargar el capturador';
+    return;
+  }
+
+  el.btnCaptura.disabled = true;
+  el.btnCaptura.textContent = 'Capturando…';
+  el.btnCaptura.style.visibility = 'hidden'; // el botón no sale en la foto
+
+  try {
+    const lienzo = await html2canvas(el.resultado, { backgroundColor: '#efe7d6', scale: 2 });
+    const enlace = document.createElement('a');
+    enlace.download = `bergamota-rock-${aciertos}-de-${preguntas.length || 30}.png`;
+    enlace.href = lienzo.toDataURL('image/png');
+    enlace.click();
+    el.btnCaptura.style.visibility = '';
+    el.btnCaptura.textContent = '¡Captura descargada!';
+  } catch (err) {
+    el.btnCaptura.style.visibility = '';
+    el.btnCaptura.textContent = 'No se pudo capturar';
+  } finally {
+    setTimeout(() => {
+      el.btnCaptura.disabled = false;
+      el.btnCaptura.textContent = 'Descargar captura';
+    }, 1800);
+  }
+}
+
+/* ---------- Arranque ---------- */
 
 function empezar() {
   indice = 0;
   aciertos = 0;
-  aciertosPorSet = Object.keys(SETS).reduce((acc, k) => ({ ...acc, [k]: 0 }), {});
+  aciertosPorSet = { facil: 0, normal: 0, dificil: 0 };
   el.barra.style.width = '0';
   mostrar(el.test);
   pintarPregunta();
 }
 
 el.btnEmpezar.addEventListener('click', empezar);
-el.btnReintentar.addEventListener('click', empezar);
+el.btnCaptura.addEventListener('click', descargarCaptura);
 
-cargarPreguntas();
+/* Si ya hay un veredicto guardado (test terminado o abandonado),
+   se salta la portada y se muestra directamente el resultado */
+async function iniciar() {
+  await cargarPreguntas();
+  const guardado = leerResultado();
+  if (guardado) {
+    aciertos = guardado.a;
+    aciertosPorSet = { facil: 0, normal: 0, dificil: 0, ...guardado.s };
+    mostrarResultado();
+  }
+}
+
+iniciar();
