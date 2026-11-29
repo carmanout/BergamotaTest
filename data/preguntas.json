@@ -1,0 +1,216 @@
+{
+  "titulo": "Test de Rock — Bergamota",
+  "instrucciones": "Edita libremente las preguntas. Cada una necesita: id único, dificultad (facil | normal | dificil), pregunta, exactamente 3 opciones y 'correcta' con el índice de la opción correcta (0, 1 o 2).",
+  "preguntas": [
+    {
+      "id": 1,
+      "dificultad": "facil",
+      "pregunta": "«Bohemian Rhapsody» (1975) es la obra maestra de…",
+      "opciones": ["The Rolling Stones", "Queen", "The Who"],
+      "correcta": 1
+    },
+    {
+      "id": 2,
+      "dificultad": "facil",
+      "pregunta": "¿Quién fue el cantante y guitarrista de Nirvana?",
+      "opciones": ["Kurt Cobain", "Dave Grohl", "Eddie Vedder"],
+      "correcta": 0
+    },
+    {
+      "id": 3,
+      "dificultad": "facil",
+      "pregunta": "«Stairway to Heaven» es la cima de…",
+      "opciones": ["Deep Purple", "Black Sabbath", "Led Zeppelin"],
+      "correcta": 2
+    },
+    {
+      "id": 4,
+      "dificultad": "facil",
+      "pregunta": "¿Qué instrumento toca Slash en Guns N' Roses?",
+      "opciones": ["El bajo", "La guitarra", "La batería"],
+      "correcta": 1
+    },
+    {
+      "id": 5,
+      "dificultad": "facil",
+      "pregunta": "¿Qué banda tiene como logo una lengua y unos labios?",
+      "opciones": ["KISS", "Aerosmith", "The Rolling Stones"],
+      "correcta": 2
+    },
+    {
+      "id": 6,
+      "dificultad": "facil",
+      "pregunta": "«Back in Black» (1980) es el disco más vendido de…",
+      "opciones": ["AC/DC", "Metallica", "Iron Maiden"],
+      "correcta": 0
+    },
+    {
+      "id": 7,
+      "dificultad": "facil",
+      "pregunta": "¿Quién es el vocalista de U2?",
+      "opciones": ["The Edge", "Bono", "Adam Clayton"],
+      "correcta": 1
+    },
+    {
+      "id": 8,
+      "dificultad": "facil",
+      "pregunta": "«Enter Sandman» abre el «álbum negro» de…",
+      "opciones": ["Megadeth", "Slayer", "Metallica"],
+      "correcta": 2
+    },
+    {
+      "id": 9,
+      "dificultad": "facil",
+      "pregunta": "«Smells Like Teen Spirit» encabezó la ola…",
+      "opciones": ["del grunge de Seattle", "del punk británico", "del metal de Los Ángeles"],
+      "correcta": 0
+    },
+    {
+      "id": 10,
+      "dificultad": "facil",
+      "pregunta": "¿Qué miembro de Queen escribió «We Will Rock You»?",
+      "opciones": ["Freddie Mercury", "Brian May", "Roger Taylor"],
+      "correcta": 1
+    },
+    {
+      "id": 11,
+      "dificultad": "normal",
+      "pregunta": "¿En qué año se publicó «Nevermind» de Nirvana?",
+      "opciones": ["1989", "1993", "1991"],
+      "correcta": 2
+    },
+    {
+      "id": 12,
+      "dificultad": "normal",
+      "pregunta": "¿Qué baterista de The Who era famoso por destrozar su batería en directo?",
+      "opciones": ["Keith Moon", "Charlie Watts", "Ringo Starr"],
+      "correcta": 0
+    },
+    {
+      "id": 13,
+      "dificultad": "normal",
+      "pregunta": "¿Qué álbum de Pink Floyd luce un prisma en la portada?",
+      "opciones": ["Wish You Were Here", "The Dark Side of the Moon", "Animals"],
+      "correcta": 1
+    },
+    {
+      "id": 14,
+      "dificultad": "normal",
+      "pregunta": "«Born to Run» (1975) fue el disco que consagró a…",
+      "opciones": ["Bob Dylan", "Tom Petty", "Bruce Springsteen"],
+      "correcta": 2
+    },
+    {
+      "id": 15,
+      "dificultad": "normal",
+      "pregunta": "¿Qué banda publicó «Paranoid» en 1970?",
+      "opciones": ["Black Sabbath", "Led Zeppelin", "Deep Purple"],
+      "correcta": 0
+    },
+    {
+      "id": 16,
+      "dificultad": "normal",
+      "pregunta": "¿Quién fue el primer vocalista de AC/DC?",
+      "opciones": ["Brian Johnson", "Bon Scott", "Malcolm Young"],
+      "correcta": 1
+    },
+    {
+      "id": 17,
+      "dificultad": "normal",
+      "pregunta": "¿Qué banda rivalizó con Oasis en la «batalla del Britpop» de 1995?",
+      "opciones": ["Pulp", "Suede", "Blur"],
+      "correcta": 2
+    },
+    {
+      "id": 18,
+      "dificultad": "normal",
+      "pregunta": "¿A qué guitarrista apodan «Slowhand»?",
+      "opciones": ["Eric Clapton", "Jimmy Page", "Jeff Beck"],
+      "correcta": 0
+    },
+    {
+      "id": 19,
+      "dificultad": "normal",
+      "pregunta": "¿Qué banda de Seattle editó «Ten» en 1991?",
+      "opciones": ["Soundgarden", "Pearl Jam", "Alice in Chains"],
+      "correcta": 1
+    },
+    {
+      "id": 20,
+      "dificultad": "normal",
+      "pregunta": "«Killing in the Name» es el himno de…",
+      "opciones": ["System of a Down", "Korn", "Rage Against the Machine"],
+      "correcta": 2
+    },
+    {
+      "id": 21,
+      "dificultad": "dificil",
+      "pregunta": "¿En qué año se fundó Deep Purple?",
+      "opciones": ["1966", "1968", "1970"],
+      "correcta": 1
+    },
+    {
+      "id": 22,
+      "dificultad": "dificil",
+      "pregunta": "¿Qué guitarrista dejó Deep Purple para fundar Rainbow?",
+      "opciones": ["Ritchie Blackmore", "Ian Gillan", "Jon Lord"],
+      "correcta": 0
+    },
+    {
+      "id": 23,
+      "dificultad": "dificil",
+      "pregunta": "¿Qué álbum de The Velvet Underground tiene una portada diseñada por Andy Warhol?",
+      "opciones": ["White Light/White Heat", "Loaded", "The Velvet Underground & Nico"],
+      "correcta": 2
+    },
+    {
+      "id": 24,
+      "dificultad": "dificil",
+      "pregunta": "¿Quién produjo «Nevermind» de Nirvana?",
+      "opciones": ["Steve Albini", "Butch Vig", "Rick Rubin"],
+      "correcta": 1
+    },
+    {
+      "id": 25,
+      "dificultad": "dificil",
+      "pregunta": "¿Qué canción abre «Led Zeppelin IV»?",
+      "opciones": ["«Stairway to Heaven»", "«Rock and Roll»", "«Black Dog»"],
+      "correcta": 2
+    },
+    {
+      "id": 26,
+      "dificultad": "dificil",
+      "pregunta": "¿Qué banda de Florida editó «Scream Bloody Gore» (1987), piedra fundacional del death metal?",
+      "opciones": ["Death", "Morbid Angel", "Obituary"],
+      "correcta": 0
+    },
+    {
+      "id": 27,
+      "dificultad": "dificil",
+      "pregunta": "¿En qué estudio de Londres se grabó «The Dark Side of the Moon»?",
+      "opciones": ["Trident Studios", "Abbey Road", "Olympic Studios"],
+      "correcta": 1
+    },
+    {
+      "id": 28,
+      "dificultad": "dificil",
+      "pregunta": "¿Quién tocó el solo de guitarra de «Comfortably Numb»?",
+      "opciones": ["Roger Waters", "Syd Barrett", "David Gilmour"],
+      "correcta": 2
+    },
+    {
+      "id": 29,
+      "dificultad": "dificil",
+      "pregunta": "¿Qué teclista lideró Emerson, Lake & Palmer?",
+      "opciones": ["Keith Emerson", "Greg Lake", "Carl Palmer"],
+      "correcta": 0
+    },
+    {
+      "id": 30,
+      "dificultad": "dificil",
+      "pregunta": "«OK Computer» (1997) de Radiohead se grabó sobre todo en…",
+      "opciones": ["los estudios Abbey Road", "una mansión cerca de Bath", "un garaje en Oxford"],
+      "correcta": 1
+    }
+  ]
+}

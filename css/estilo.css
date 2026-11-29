@@ -1,0 +1,442 @@
+/* ============================================================
+   BERGAMOTA — TEST DE ROCK
+   Dirección de arte: fanzine impreso / cartel de sala de
+   conciertos. Papel crema, tinta negra y rojo señal.
+   Sin degradados, sin esquinas redondeadas, sin sombras difusas.
+   ============================================================ */
+
+:root {
+  --tinta: #17130c;
+  --papel: #efe7d6;
+  --papel-2: #e4dac3;
+  --rojo: #c3371f;
+  --gris: #6f6454;
+  --borde: 2px solid var(--tinta);
+}
+
+/* Nada de redondeados, en ningún elemento (incluye Bootstrap) */
+* { border-radius: 0 !important; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background-color: var(--papel);
+  color: var(--tinta);
+  font-family: 'Archivo', 'Helvetica Neue', sans-serif;
+  overflow-x: hidden;
+}
+
+::selection { background: var(--rojo); color: var(--papel); }
+
+[hidden] { display: none !important; }
+
+/* Foco visible para navegación por teclado */
+:focus-visible {
+  outline: 3px solid var(--rojo);
+  outline-offset: 2px;
+}
+
+/* Grano de imprenta: textura sutil sobre toda la página */
+.grano {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  pointer-events: none;
+  opacity: .05;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/></filter><rect width='140' height='140' filter='url(%23n)'/></svg>");
+}
+
+/* ---------- Tipografías ---------- */
+.titular,
+.marca,
+.pregunta,
+.puntuacion,
+.premio-numero,
+.numero-gigante,
+.setlist-num {
+  font-family: 'Anton', 'Arial Narrow', sans-serif;
+  font-weight: 400;
+  text-transform: uppercase;
+}
+
+.meta,
+.letra,
+.ticker-pista,
+.sello,
+.boton,
+.panel-titulo,
+.desglose,
+.premio-texto {
+  font-family: 'IBM Plex Mono', monospace;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+}
+
+.meta { font-size: .8rem; }
+.rojo { color: var(--rojo); }
+
+/* Texto hueco (solo contorno), recurso de cartel */
+.hueco {
+  color: transparent;
+  -webkit-text-stroke: 2.5px var(--tinta);
+}
+
+/* ---------- Cabecera ---------- */
+.cabecera { border-bottom: var(--borde); }
+
+.marca {
+  font-size: 1.6rem;
+  color: var(--tinta);
+  text-decoration: none;
+  letter-spacing: .02em;
+}
+.marca:hover { color: var(--rojo); }
+.cabecera .meta { color: var(--gris); }
+
+/* Cinta marquee */
+.ticker {
+  border-top: var(--borde);
+  overflow: hidden;
+  background: var(--tinta);
+  color: var(--papel);
+}
+.ticker-pista {
+  display: flex;
+  width: max-content;
+  animation: desplazar 30s linear infinite;
+}
+.ticker-pista span {
+  padding: .45rem 0;
+  white-space: nowrap;
+  font-size: .78rem;
+}
+@keyframes desplazar { to { transform: translateX(-50%); } }
+
+/* ---------- Portada ---------- */
+.titular {
+  font-size: clamp(3.2rem, 11vw, 9rem);
+  line-height: .92;
+  margin: .5rem 0 1.5rem;
+}
+
+/* Segunda línea sangrada: la retícula se rompe a propósito */
+.sangrado {
+  display: inline-block;
+  margin-left: 10vw;
+}
+
+.intro {
+  max-width: 34rem;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  border-left: 3px solid var(--rojo);
+  padding-left: 1rem;
+}
+
+/* Panel de reglas */
+.panel {
+  border: var(--borde);
+  background: var(--papel-2);
+}
+.panel-titulo {
+  background: var(--tinta);
+  color: var(--papel);
+  margin: 0;
+  padding: .55rem .9rem;
+  font-size: .8rem;
+}
+.trato-fila {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding: .7rem .9rem;
+  border-bottom: 1px solid var(--tinta);
+  font-size: .85rem;
+}
+.trato-fila:last-child { border-bottom: 0; }
+.trato-fila strong {
+  font-family: 'Anton', 'Arial Narrow', sans-serif;
+  font-weight: 400;
+  font-size: 1.15rem;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+
+/* Setlist */
+.setlist { margin-top: 1.5rem; border-top: var(--borde); }
+.setlist-fila {
+  display: flex;
+  gap: 1rem;
+  align-items: baseline;
+  padding: .6rem 0;
+  border-bottom: 1px solid var(--tinta);
+}
+.setlist-num { color: var(--rojo); font-size: 1.3rem; }
+.setlist-nombre {
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+}
+.setlist-desc {
+  margin-left: auto;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: .72rem;
+  color: var(--gris);
+  text-transform: uppercase;
+  letter-spacing: .08em;
+}
+
+/* Botón principal */
+.boton {
+  display: inline-block;
+  background: var(--tinta);
+  color: var(--papel);
+  border: var(--borde);
+  padding: .9rem 2.2rem;
+  font-size: .9rem;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background .15s ease, border-color .15s ease, transform .15s ease, box-shadow .15s ease;
+}
+.boton:hover:not(:disabled) {
+  background: var(--rojo);
+  border-color: var(--rojo);
+  transform: translate(-3px, -3px);
+  box-shadow: 3px 3px 0 var(--tinta); /* sombra dura de imprenta, no difusa */
+}
+.boton:disabled { opacity: .55; cursor: wait; }
+
+.error {
+  color: var(--rojo);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: .85rem;
+  margin-top: 1rem;
+}
+
+/* ---------- Test ---------- */
+.franja {
+  border-top: var(--borde);
+  border-bottom: var(--borde);
+  padding: .5rem 0;
+  color: var(--gris);
+  gap: 1rem;
+}
+.franja span { white-space: nowrap; }
+
+.regla-progreso {
+  height: 4px;
+  background: var(--papel-2);
+  border-bottom: 1px solid var(--tinta);
+  margin-bottom: 2rem;
+}
+#barra-progreso {
+  height: 100%;
+  width: 0;
+  background: var(--rojo);
+  transition: width .4s ease;
+}
+
+.numero-gigante {
+  display: block;
+  font-size: clamp(5rem, 9vw, 9rem);
+  line-height: 1;
+}
+
+.pregunta {
+  font-size: clamp(1.5rem, 3.4vw, 2.5rem);
+  line-height: 1.15;
+  margin: 0 0 1.75rem;
+}
+
+/* Opciones: lista continua tipo setlist */
+.opcion {
+  display: flex;
+  align-items: baseline;
+  gap: .9rem;
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: var(--borde);
+  border-bottom: 0;
+  padding: 1rem 1.1rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--tinta);
+  cursor: pointer;
+  transition: background .15s ease, color .15s ease, padding-left .15s ease;
+}
+.opcion:last-child { border-bottom: var(--borde); }
+.opcion:hover:not(:disabled) {
+  background: var(--tinta);
+  color: var(--papel);
+  padding-left: 1.6rem;
+}
+.opcion:hover:not(:disabled) .letra { color: var(--papel); }
+.opcion:disabled { cursor: default; }
+
+.letra {
+  color: var(--rojo);
+  font-size: .85rem;
+  flex-shrink: 0;
+}
+
+/* Estado tras responder */
+.es-correcta,
+.es-correcta:hover {
+  background: var(--tinta) !important;
+  color: var(--papel) !important;
+}
+.es-correcta .letra { color: var(--papel) !important; }
+
+.es-incorrecta,
+.es-incorrecta:hover {
+  background: var(--rojo) !important;
+  border-color: var(--rojo) !important;
+  color: var(--papel) !important;
+}
+.es-incorrecta .letra { color: var(--papel) !important; }
+
+/* ---------- Veredicto ---------- */
+.puntuacion {
+  font-size: clamp(5rem, 16vw, 12rem);
+  line-height: .9;
+  margin: 0;
+}
+.puntuacion-total { font-size: .35em; color: var(--gris); }
+
+/* Sello de goma rotado */
+.sello {
+  display: inline-block;
+  margin-top: 1rem;
+  border: 3px double var(--rojo);
+  color: var(--rojo);
+  padding: .5rem 1.1rem;
+  font-size: 1rem;
+  letter-spacing: .25em;
+  transform: rotate(-5deg);
+}
+
+.veredicto {
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.5;
+  max-width: 32rem;
+}
+
+.premio {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  border-top: var(--borde);
+  border-bottom: var(--borde);
+  padding: .8rem 0;
+  margin: 1.5rem 0;
+}
+.premio-numero {
+  font-size: clamp(4rem, 8vw, 7rem);
+  color: var(--rojo);
+  line-height: 1;
+}
+.premio-texto { font-size: .85rem; line-height: 1.6; }
+
+.desglose {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 2rem;
+  font-size: .8rem;
+}
+.desglose li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: .55rem 0;
+  border-bottom: 1px solid var(--tinta);
+}
+
+/* ---------- Pie ---------- */
+.pie { border-top: var(--borde); margin-top: 3rem; }
+.pie p {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: .72rem;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: var(--gris);
+  padding: 1rem 0;
+  margin: 0;
+}
+
+/* ---------- Accesibilidad: movimiento reducido ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .ticker-pista { animation: none; }
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
+
+
+/* ============================================================
+   FEEDBACK AL RESPONDER
+   Sello de goma que se estampa en pantalla durante la pausa
+   entre preguntas: tinta si aciertas, rojo + sacudida si fallas.
+   ============================================================ */
+
+.feedback {
+  position: fixed;
+  inset: 0;
+  z-index: 998;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none; /* nunca intercepta clics */
+}
+
+.feedback span {
+  opacity: 0;
+  font-family: 'Anton', 'Arial Narrow', sans-serif;
+  font-size: clamp(2.4rem, 8vw, 5.5rem);
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  padding: .08em .45em;
+  transform: rotate(-7deg);
+  background: var(--papel);
+  transition: opacity .25s ease; /* salida suave al cambiar de pregunta */
+}
+
+.feedback.activo span {
+  opacity: 1;
+  animation: estampar .5s cubic-bezier(.2, 1.4, .4, 1) both;
+}
+
+.feedback.acierto span { color: var(--tinta); border: 4px double var(--tinta); }
+.feedback.fallo span   { color: var(--rojo);  border: 4px double var(--rojo); }
+
+/* Entrada del sello: cae grande y se "clava" sobre el papel */
+@keyframes estampar {
+  0%   { transform: scale(2.2) rotate(-14deg); opacity: 0; }
+  60%  { transform: scale(.95) rotate(-6deg);  opacity: 1; }
+  100% { transform: scale(1) rotate(-7deg);    opacity: 1; }
+}
+
+/* Sacudida horizontal de la zona de la pregunta al fallar */
+.sacudida { animation: sacudida .4s ease; }
+@keyframes sacudida {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-8px); }
+  40% { transform: translateX(8px); }
+  60% { transform: translateX(-5px); }
+  80% { transform: translateX(5px); }
+}
+
+/* Pulso del marcador de aciertos al sumar uno */
+#marcador-aciertos { display: inline-block; }
+.pulso { animation: pulso .45s ease; }
+@keyframes pulso {
+  50% { transform: scale(1.4); color: var(--rojo); }
+}
+
+/* Movimiento reducido: el sello aparece sin golpe ni sacudida */
+@media (prefers-reduced-motion: reduce) {
+  .feedback.activo span { animation: none; }
+  .sacudida, .pulso { animation: none; }
+}
